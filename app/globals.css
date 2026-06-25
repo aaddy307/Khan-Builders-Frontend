@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  /* ─── Brand Colors from Stitch ─── */
+  --color-charcoal: #1A1A1A;
+  --color-charcoal-dark: #111111;
+  --color-charcoal-light: #262626;
+  --color-gold: #C5A059;
+  --color-gold-dark: #B28E46;
+  --color-gold-muted: rgba(197, 160, 89, 0.2);
+  --color-cream: #F8F4EF;
+  --color-cream-dark: #EFEBE5;
+  --color-muted: #666666;
+  --color-border-dark: rgba(197, 160, 89, 0.15);
+
+  /* ─── Typography ─── */
+  --font-serif: var(--font-playfair), "Playfair Display", serif;
+  --font-sans: var(--font-inter), "Inter", sans-serif;
+
+  /* ─── Spacing ─── */
+  --spacing-unit: 8px;
+  --max-w-container: 1440px;
+}
+
+:root {
+  --gold: #C5A059;
+  --charcoal: #1A1A1A;
+  --cream: #F8F4EF;
+}
+
+/* ─── Grid background pattern ─── */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(197, 160, 89, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(197, 160, 89, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ─── Marquee animation ─── */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  animation: marquee 25s linear infinite;
+  width: max-content;
+}
+
+/* ─── Gold underline hover effect ─── */
+.gold-underline-hover {
+  position: relative;
+}
+.gold-underline-hover::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 1px;
+  bottom: -4px;
+  left: 0;
+  background-color: #C5A059;
+  transform-origin: bottom right;
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.gold-underline-hover:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+/* ─── Drop cap for luxury editorial feel ─── */
+.drop-cap::first-letter {
+  float: left;
+  font-size: 4.5rem;
+  line-height: 0.85;
+  padding-top: 4px;
+  padding-right: 0.75rem;
+  color: #C5A059;
+  font-family: var(--font-playfair), "Playfair Display", serif;
+  font-weight: 700;
+}
+
+/* ─── Hide scrollbar but keep functionality ─── */
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ─── Mobile menu overlay transition ─── */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  background: #111111;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mobile-menu.open {
+  transform: translateX(0);
+}
+
