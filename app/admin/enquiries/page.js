@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import * as enquiryService from '@/services/enquiryService';
 import { Search, Trash2, ChevronLeft, ChevronRight, Loader, Eye, X } from 'lucide-react';
 
@@ -22,7 +22,7 @@ export default function AdminEnquiriesPage() {
   const [loading, setLoading] = useState(true);
   const [viewing, setViewing] = useState(null);
 
-  const fetchData = async () => {
+  const fetchData = useCallback(async () => {
     setLoading(true);
     try {
       const params = { page, limit: 10 };
@@ -35,16 +35,20 @@ export default function AdminEnquiriesPage() {
       const res = await enquiryService.getEnquiries(params);
       setEnquiries(res.data.enquiries);
       setPagination(res.data.pagination);
-    } catch (err) {
-      console.error(err);
+    } catch {
     } finally {
       setLoading(false);
     }
+  }, [page, search, filterStatus, filterInterest, dateFrom, dateTo]);
+
+  useEffect(() => { fetchData(); }, [fetchData]);
+
+  const handleSearch = () => {
+    setPage(1);
+    // page is already 1 on first search — force re-fetch via fetchData directly
+    fetchData();
   };
 
-  useEffect(() => { fetchData(); }, [page]);
-
-  const handleSearch = () => { setPage(1); fetchData(); };
 
   const handleStatusChange = async (id, status) => {
     try {

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import * as propertyService from '@/services/propertyService';
 import * as categoryService from '@/services/categoryService';
 import * as placeService from '@/services/placeService';
@@ -30,7 +30,16 @@ export default function AdminPropertiesPage() {
   const [uploadedImage, setUploadedImage] = useState(null);
   const [error, setError] = useState('');
 
-  const fetchData = async () => {
+  const fetchMeta = useCallback(async () => {
+    const [catRes, placeRes] = await Promise.all([
+      categoryService.getAllCategories(),
+      placeService.getAllPlaces(),
+    ]);
+    setCategories(catRes.data);
+    setPlaces(placeRes.data);
+  }, []);
+
+  const fetchData = useCallback(async () => {
     setLoading(true);
     try {
       const params = { page, limit: 10 };
@@ -39,24 +48,17 @@ export default function AdminPropertiesPage() {
       if (filterPlace) params.place = filterPlace;
       if (filterType) params.type = filterType;
 
-      const [propRes, catRes, placeRes] = await Promise.all([
-        propertyService.getProperties(params),
-        categoryService.getAllCategories(),
-        placeService.getAllPlaces(),
-      ]);
-
+      const propRes = await propertyService.getProperties(params);
       setProperties(propRes.data.properties);
       setPagination(propRes.data.pagination);
-      setCategories(catRes.data);
-      setPlaces(placeRes.data);
-    } catch (err) {
-      console.error(err);
+    } catch {
     } finally {
       setLoading(false);
     }
-  };
+  }, [page, search, filterCategory, filterPlace, filterType]);
 
-  useEffect(() => { fetchData(); }, [page, filterCategory, filterPlace, filterType]);
+  useEffect(() => { fetchMeta(); }, [fetchMeta]);
+  useEffect(() => { fetchData(); }, [fetchData]);
 
   const handleSearch = () => {
     setPage(1);
@@ -123,8 +125,7 @@ export default function AdminPropertiesPage() {
     try {
       await propertyService.deleteProperty(id);
       fetchData();
-    } catch (err) {
-      console.error(err);
+    } catch {
     }
   };
 
@@ -132,8 +133,7 @@ export default function AdminPropertiesPage() {
     try {
       await propertyService.toggleFeatured(id);
       fetchData();
-    } catch (err) {
-      console.error(err);
+    } catch {
     }
   };
 

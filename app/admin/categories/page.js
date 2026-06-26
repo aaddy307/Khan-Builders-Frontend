@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import * as categoryService from '@/services/categoryService';
 import { Plus, Edit2, Trash2, X, Search, ChevronLeft, ChevronRight, Loader } from 'lucide-react';
 
@@ -15,7 +15,7 @@ export default function AdminCategoriesPage() {
   const [form, setForm] = useState({ name: '', description: '' });
   const [saving, setSaving] = useState(false);
 
-  const fetchData = async () => {
+  const fetchData = useCallback(async () => {
     setLoading(true);
     try {
       const params = { page, limit: 10 };
@@ -23,14 +23,13 @@ export default function AdminCategoriesPage() {
       const res = await categoryService.getCategories(params);
       setCategories(res.data.categories);
       setPagination(res.data.pagination);
-    } catch (err) {
-      console.error(err);
+    } catch {
     } finally {
       setLoading(false);
     }
-  };
+  }, [page, search]);
 
-  useEffect(() => { fetchData(); }, [page]);
+  useEffect(() => { fetchData(); }, [fetchData]);
 
   const handleSearch = () => { setPage(1); fetchData(); };
 
@@ -57,8 +56,7 @@ export default function AdminCategoriesPage() {
       }
       setShowModal(false);
       fetchData();
-    } catch (err) {
-      console.error(err);
+    } catch {
     } finally {
       setSaving(false);
     }
@@ -69,8 +67,7 @@ export default function AdminCategoriesPage() {
     try {
       await categoryService.deleteCategory(id);
       fetchData();
-    } catch (err) {
-      console.error(err);
+    } catch {
     }
   };
 
