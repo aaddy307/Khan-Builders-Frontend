@@ -33,7 +33,7 @@ export const getPublicPlaces = async () => {
 };
 
 export const getPublicContact = async () => {
-  const { data } = await publicApi.get(`/public/contact?t=${Date.now()}`);
+  const { data } = await publicApi.get('/public/contact');
   return data;
 };
 

@@ -22,7 +22,7 @@ export default function ContactMap() {
           setMapLink(res.data.mapLink);
         }
       })
-      .catch((err) => console.error(err))
+      .catch(() => {})
       .finally(() => setLoading(false));
   }, []);
 

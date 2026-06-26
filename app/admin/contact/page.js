@@ -5,7 +5,7 @@ import * as contactService from '@/services/contactService';
 import { Loader, Plus, X } from 'lucide-react';
 
 export default function AdminContactPage() {
-  const [contact, setContact] = useState(null);
+
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -23,7 +23,6 @@ export default function AdminContactPage() {
     try {
       const res = await contactService.getContact();
       const c = res.data;
-      setContact(c);
       setForm({
         phone: c.phone || [],
         email: c.email || [],
@@ -32,8 +31,7 @@ export default function AdminContactPage() {
         businessHours: c.businessHours || [],
         socialLinks: c.socialLinks || { facebook: '', twitter: '', instagram: '', linkedin: '' },
       });
-    } catch (err) {
-      console.error(err);
+    } catch {
     } finally {
       setLoading(false);
     }
@@ -78,8 +76,7 @@ export default function AdminContactPage() {
       await contactService.updateContact(form);
       setSaved(true);
       setTimeout(() => setSaved(false), 3000);
-    } catch (err) {
-      console.error(err);
+    } catch {
     } finally {
       setSaving(false);
     }

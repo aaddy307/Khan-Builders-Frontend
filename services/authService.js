@@ -14,8 +14,3 @@ export const getMe = async () => {
   const { data } = await axiosInstance.get('/admin/auth/me');
   return data;
 };
-
-export const refreshToken = async () => {
-  const { data } = await axiosInstance.post('/admin/auth/refresh');
-  return data;
-};
