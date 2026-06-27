@@ -73,9 +73,9 @@ export default function AdminPlacesPage() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <h1 className="text-2xl font-serif font-bold text-charcoal-dark">Locations</h1>
-        <button onClick={openCreate} className="flex items-center gap-2 bg-gold text-charcoal-dark px-4 py-2 rounded text-sm font-bold uppercase tracking-wider hover:bg-gold-dark transition-colors">
+        <button onClick={openCreate} className="w-full sm:w-auto flex items-center justify-center gap-2 bg-gold text-charcoal-dark px-4 py-2 rounded text-sm font-bold uppercase tracking-wider hover:bg-gold-dark transition-colors">
           <Plus size={16} /> Add Location
         </button>
       </div>
@@ -97,32 +97,34 @@ export default function AdminPlacesPage() {
         <div className="flex justify-center py-12"><Loader className="animate-spin text-gold" size={32} /></div>
       ) : (
         <div className="bg-white border border-gold-muted/30 rounded overflow-hidden">
-          <table className="w-full text-sm">
-            <thead className="bg-gray-50 text-left">
-              <tr>
-                <th className="px-4 py-3 font-semibold text-gray-600">Name</th>
-                <th className="px-4 py-3 font-semibold text-gray-600">Description</th>
-                <th className="px-4 py-3 font-semibold text-gray-600">Created</th>
-                <th className="px-4 py-3 font-semibold text-gray-600 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-100">
-              {places.map((pl) => (
-                <tr key={pl._id} className="hover:bg-gray-50">
-                  <td className="px-4 py-3 font-medium">{pl.name}</td>
-                  <td className="px-4 py-3 text-gray-500">{pl.description || '—'}</td>
-                  <td className="px-4 py-3 text-gray-500">{new Date(pl.createdAt).toLocaleDateString()}</td>
-                  <td className="px-4 py-3 text-right">
-                    <button onClick={() => openEdit(pl)} className="text-blue-500 hover:text-blue-700 mr-2"><Edit2 size={16} /></button>
-                    <button onClick={() => handleDelete(pl._id)} className="text-red-500 hover:text-red-700"><Trash2 size={16} /></button>
-                  </td>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead className="bg-gray-50 text-left">
+                <tr>
+                  <th className="px-4 py-3 font-semibold text-gray-600">Name</th>
+                  <th className="px-4 py-3 font-semibold text-gray-600">Description</th>
+                  <th className="px-4 py-3 font-semibold text-gray-600">Created</th>
+                  <th className="px-4 py-3 font-semibold text-gray-600 text-right">Actions</th>
                 </tr>
-              ))}
-              {places.length === 0 && (
-                <tr><td colSpan={4} className="px-4 py-8 text-center text-gray-400">No locations found</td></tr>
-              )}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-gray-100">
+                {places.map((pl) => (
+                  <tr key={pl._id} className="hover:bg-gray-50">
+                    <td className="px-4 py-3 font-medium">{pl.name}</td>
+                    <td className="px-4 py-3 text-gray-500">{pl.description || '—'}</td>
+                    <td className="px-4 py-3 text-gray-500">{new Date(pl.createdAt).toLocaleDateString()}</td>
+                    <td className="px-4 py-3 text-right">
+                      <button onClick={() => openEdit(pl)} className="text-blue-500 hover:text-blue-700 mr-2"><Edit2 size={16} /></button>
+                      <button onClick={() => handleDelete(pl._id)} className="text-red-500 hover:text-red-700"><Trash2 size={16} /></button>
+                    </td>
+                  </tr>
+                ))}
+                {places.length === 0 && (
+                  <tr><td colSpan={4} className="px-4 py-8 text-center text-gray-400">No locations found</td></tr>
+                )}
+              </tbody>
+            </table>
+          </div>
           {pagination && pagination.pages > 1 && (
             <div className="flex items-center justify-between px-4 py-3 border-t border-gray-100">
               <span className="text-sm text-gray-500">Page {pagination.page} of {pagination.pages}</span>

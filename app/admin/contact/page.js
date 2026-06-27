@@ -89,7 +89,7 @@ export default function AdminContactPage() {
       <h1 className="text-2xl font-serif font-bold text-charcoal-dark mb-6">Contact Details</h1>
       <p className="text-sm text-gray-500 mb-6">Manage contact information shown in the footer and contact page.</p>
 
-      <form onSubmit={handleSave} className="bg-white border border-gold-muted/30 rounded p-6 space-y-8 max-w-2xl">
+      <form onSubmit={handleSave} className="bg-white border border-gold-muted/30 rounded p-4 sm:p-6 space-y-8 max-w-2xl">
         {/* Phone */}
         <div>
           <label className="block text-xs text-gray-500 mb-2 uppercase tracking-wider font-medium">Phone Numbers</label>
@@ -137,14 +137,16 @@ export default function AdminContactPage() {
         {/* Business Hours */}
         <div>
           <label className="block text-xs text-gray-500 mb-2 uppercase tracking-wider font-medium">Business Hours</label>
-          <div className="space-y-2">
+          <div className="space-y-3">
             {form.businessHours.map((h, i) => (
-              <div key={i} className="flex gap-2 items-center">
+              <div key={i} className="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center pb-3 border-b border-gray-100 last:border-0 sm:pb-0 sm:border-b-0">
                 <input value={h.day} onChange={(e) => updateHour(i, 'day', e.target.value)}
                   className="flex-1 border border-gray-200 rounded px-3 py-2 text-sm outline-none focus:border-gold" placeholder="Monday – Friday" />
-                <input value={h.hours} onChange={(e) => updateHour(i, 'hours', e.target.value)}
-                  className="flex-1 border border-gray-200 rounded px-3 py-2 text-sm outline-none focus:border-gold" placeholder="9:00 AM – 7:00 PM" />
-                <button type="button" onClick={() => removeHour(i)} className="text-red-400 hover:text-red-600"><X size={16} /></button>
+                <div className="flex flex-1 gap-2 items-center">
+                  <input value={h.hours} onChange={(e) => updateHour(i, 'hours', e.target.value)}
+                    className="flex-1 border border-gray-200 rounded px-3 py-2 text-sm outline-none focus:border-gold" placeholder="9:00 AM – 7:00 PM" />
+                  <button type="button" onClick={() => removeHour(i)} className="text-red-400 hover:text-red-600"><X size={16} /></button>
+                </div>
               </div>
             ))}
           </div>
@@ -154,7 +156,7 @@ export default function AdminContactPage() {
         {/* Social Links */}
         <div>
           <label className="block text-xs text-gray-500 mb-2 uppercase tracking-wider font-medium">Social Links</label>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs text-gray-400 mb-1">Facebook</label>
               <input value={form.socialLinks.facebook} onChange={(e) => setForm({ ...form, socialLinks: { ...form.socialLinks, facebook: e.target.value } })}

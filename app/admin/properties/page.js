@@ -11,6 +11,15 @@ const emptyForm = {
   config: '', price: '', description: '', category: '', place: '',
 };
 
+const formatPrice = (p) => {
+  if (!p) return '—';
+  const str = String(p).trim();
+  if (str.includes('₹') || /^(Rs\.?|INR)/i.test(str)) {
+    return str;
+  }
+  return `₹${str}`;
+};
+
 export default function AdminPropertiesPage() {
   const [properties, setProperties] = useState([]);
   const [pagination, setPagination] = useState(null);
@@ -153,15 +162,15 @@ export default function AdminPropertiesPage() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <h1 className="text-2xl font-serif font-bold text-charcoal-dark">Properties</h1>
-        <button onClick={openCreate} className="flex items-center gap-2 bg-gold text-charcoal-dark px-4 py-2 rounded text-sm font-bold uppercase tracking-wider hover:bg-gold-dark transition-colors">
+        <button onClick={openCreate} className="w-full sm:w-auto flex items-center justify-center gap-2 bg-gold text-charcoal-dark px-4 py-2 rounded text-sm font-bold uppercase tracking-wider hover:bg-gold-dark transition-colors">
           <Plus size={16} /> Add Property
         </button>
       </div>
 
       <div className="bg-white border border-gold-muted/30 rounded p-4 mb-6">
-        <div className="flex flex-wrap gap-3 items-end">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap md:flex-nowrap gap-4 items-stretch sm:items-end">
           <div className="flex-1 min-w-[200px]">
             <label className="block text-xs text-gray-500 mb-1 uppercase tracking-wider">Search</label>
             <div className="flex gap-2">
@@ -172,14 +181,14 @@ export default function AdminPropertiesPage() {
                 placeholder="Search by name or location..."
                 className="flex-1 border border-gray-200 rounded px-3 py-2 text-sm outline-none focus:border-gold"
               />
-              <button onClick={handleSearch} className="bg-charcoal-dark text-white px-3 py-2 rounded hover:bg-charcoal transition-colors">
+              <button onClick={handleSearch} className="bg-charcoal-dark text-white px-3.5 py-2 rounded hover:bg-charcoal transition-colors">
                 <Search size={16} />
               </button>
             </div>
           </div>
-          <div>
+          <div className="w-full sm:w-auto">
             <label className="block text-xs text-gray-500 mb-1 uppercase tracking-wider">Type</label>
-            <select value={filterType} onChange={(e) => { setFilterType(e.target.value); setPage(1); }} className="border border-gray-200 rounded px-3 py-2 text-sm outline-none focus:border-gold">
+            <select value={filterType} onChange={(e) => { setFilterType(e.target.value); setPage(1); }} className="w-full sm:w-auto border border-gray-200 rounded px-3 py-2 text-sm outline-none focus:border-gold">
               <option value="">All Types</option>
               <option value="Residential">Residential</option>
               <option value="Commercial">Commercial</option>
@@ -187,16 +196,16 @@ export default function AdminPropertiesPage() {
               <option value="Plots">Plots</option>
             </select>
           </div>
-          <div>
+          <div className="w-full sm:w-auto">
             <label className="block text-xs text-gray-500 mb-1 uppercase tracking-wider">Category</label>
-            <select value={filterCategory} onChange={(e) => { setFilterCategory(e.target.value); setPage(1); }} className="border border-gray-200 rounded px-3 py-2 text-sm outline-none focus:border-gold">
+            <select value={filterCategory} onChange={(e) => { setFilterCategory(e.target.value); setPage(1); }} className="w-full sm:w-auto border border-gray-200 rounded px-3 py-2 text-sm outline-none focus:border-gold">
               <option value="">All Categories</option>
               {categories.map((c) => <option key={c._id} value={c._id}>{c.name}</option>)}
             </select>
           </div>
-          <div>
+          <div className="w-full sm:w-auto">
             <label className="block text-xs text-gray-500 mb-1 uppercase tracking-wider">Location</label>
-            <select value={filterPlace} onChange={(e) => { setFilterPlace(e.target.value); setPage(1); }} className="border border-gray-200 rounded px-3 py-2 text-sm outline-none focus:border-gold">
+            <select value={filterPlace} onChange={(e) => { setFilterPlace(e.target.value); setPage(1); }} className="w-full sm:w-auto border border-gray-200 rounded px-3 py-2 text-sm outline-none focus:border-gold">
               <option value="">All Locations</option>
               {places.map((p) => <option key={p._id} value={p._id}>{p.name}</option>)}
             </select>
@@ -228,7 +237,7 @@ export default function AdminPropertiesPage() {
                     <td className="px-4 py-3 text-gray-500">{p.location}</td>
                     <td className="px-4 py-3"><span className="bg-gold/10 text-gold px-2 py-0.5 rounded text-xs">{p.type}</span></td>
                     <td className="px-4 py-3"><span className={`px-2 py-0.5 rounded text-xs font-medium ${p.status === 'Ongoing' ? 'bg-yellow-100 text-yellow-700' : 'bg-green-100 text-green-700'}`}>{p.status}</span></td>
-                    <td className="px-4 py-3 text-gray-500">{p.price}</td>
+                    <td className="px-4 py-3 text-gray-500">{formatPrice(p.price)}</td>
                     <td className="px-4 py-3">
                       <button onClick={() => handleToggleFeatured(p._id)} className={`transition-colors ${p.isFeatured ? 'text-gold' : 'text-gray-300 hover:text-gold'}`}>
                         {p.isFeatured ? <Star size={18} fill="currentColor" /> : <StarOff size={18} />}
@@ -274,8 +283,8 @@ export default function AdminPropertiesPage() {
                   {error}
                 </div>
               )}
-              <div className="grid grid-cols-2 gap-4">
-                <div className="col-span-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="col-span-1 sm:col-span-2">
                   <label className="block text-xs text-gray-500 mb-1 uppercase tracking-wider">Name *</label>
                   <input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })}
                     className="w-full border border-gray-200 rounded px-3 py-2 text-sm outline-none focus:border-gold" />
@@ -317,7 +326,7 @@ export default function AdminPropertiesPage() {
                     {categories.map((c) => <option key={c._id} value={c._id}>{c.name}</option>)}
                   </select>
                 </div>
-                <div className="col-span-2">
+                <div className="col-span-1 sm:col-span-2">
                   <label className="block text-xs text-gray-500 mb-1 uppercase tracking-wider">Location *</label>
                   <select required value={form.place} onChange={(e) => setForm({ ...form, place: e.target.value })}
                     className="w-full border border-gray-200 rounded px-3 py-2 text-sm outline-none focus:border-gold">
@@ -325,12 +334,12 @@ export default function AdminPropertiesPage() {
                     {places.map((p) => <option key={p._id} value={p._id}>{p.name}</option>)}
                   </select>
                 </div>
-                <div className="col-span-2">
+                <div className="col-span-1 sm:col-span-2">
                   <label className="block text-xs text-gray-500 mb-1 uppercase tracking-wider">Description</label>
                   <textarea rows={3} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })}
                     className="w-full border border-gray-200 rounded px-3 py-2 text-sm outline-none focus:border-gold resize-vertical" />
                 </div>
-                <div className="col-span-2">
+                <div className="col-span-1 sm:col-span-2">
                   <label className="block text-xs text-gray-500 mb-1 uppercase tracking-wider">Image</label>
                   <input type="file" accept="image/*" onChange={handleImageUpload}
                     className="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-sm file:font-semibold file:bg-gold/10 file:text-gold hover:file:bg-gold/20" />

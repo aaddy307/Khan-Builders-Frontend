@@ -1,6 +1,15 @@
 import Link from 'next/link';
 import { MapPin } from 'lucide-react';
 
+const formatPrice = (p) => {
+  if (!p) return '—';
+  const str = String(p).trim();
+  if (str.includes('₹') || /^(Rs\.?|INR)/i.test(str)) {
+    return str;
+  }
+  return `₹${str}`;
+};
+
 export default function PropertyCard({ property }) {
   const { name, location, type, status, config, price, desc, description, image, images } = property;
 
@@ -73,7 +82,7 @@ export default function PropertyCard({ property }) {
               Starting From
             </p>
             <p className="font-serif text-lg font-bold text-charcoal-dark">
-              {price}
+              {formatPrice(price)}
             </p>
           </div>
         </div>

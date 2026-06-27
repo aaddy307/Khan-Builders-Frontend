@@ -78,34 +78,34 @@ export default function AdminEnquiriesPage() {
       <h1 className="text-2xl font-serif font-bold text-charcoal-dark mb-6">Enquiries</h1>
 
       <div className="bg-white border border-gold-muted/30 rounded p-4 mb-6">
-        <div className="flex flex-wrap gap-3 items-end">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap md:flex-nowrap gap-4 items-stretch sm:items-end">
           <div className="flex-1 min-w-[200px]">
             <label className="block text-xs text-gray-500 mb-1 uppercase tracking-wider">Search</label>
             <div className="flex gap-2">
               <input value={search} onChange={(e) => setSearch(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
                 placeholder="Name, email, or phone..." className="flex-1 border border-gray-200 rounded px-3 py-2 text-sm outline-none focus:border-gold" />
-              <button onClick={handleSearch} className="bg-charcoal-dark text-white px-3 py-2 rounded hover:bg-charcoal"><Search size={16} /></button>
+              <button onClick={handleSearch} className="bg-charcoal-dark text-white px-3.5 py-2 rounded hover:bg-charcoal transition-colors"><Search size={16} /></button>
             </div>
           </div>
-          <div>
+          <div className="w-full sm:w-auto">
             <label className="block text-xs text-gray-500 mb-1 uppercase tracking-wider">Status</label>
             <select value={filterStatus} onChange={(e) => { setFilterStatus(e.target.value); setPage(1); }}
-              className="border border-gray-200 rounded px-3 py-2 text-sm outline-none focus:border-gold">
+              className="w-full sm:w-auto border border-gray-200 rounded px-3 py-2 text-sm outline-none focus:border-gold">
               <option value="">All Status</option>
               <option value="new">New</option>
               <option value="read">Read</option>
               <option value="replied">Replied</option>
             </select>
           </div>
-          <div>
+          <div className="w-full sm:w-auto">
             <label className="block text-xs text-gray-500 mb-1 uppercase tracking-wider">From</label>
             <input type="date" value={dateFrom} onChange={(e) => { setDateFrom(e.target.value); setPage(1); }}
-              className="border border-gray-200 rounded px-3 py-2 text-sm outline-none focus:border-gold" />
+              className="w-full sm:w-auto border border-gray-200 rounded px-3 py-2 text-sm outline-none focus:border-gold" />
           </div>
-          <div>
+          <div className="w-full sm:w-auto">
             <label className="block text-xs text-gray-500 mb-1 uppercase tracking-wider">To</label>
             <input type="date" value={dateTo} onChange={(e) => { setDateTo(e.target.value); setPage(1); }}
-              className="border border-gray-200 rounded px-3 py-2 text-sm outline-none focus:border-gold" />
+              className="w-full sm:w-auto border border-gray-200 rounded px-3 py-2 text-sm outline-none focus:border-gold" />
           </div>
         </div>
       </div>
@@ -179,7 +179,7 @@ export default function AdminEnquiriesPage() {
               <button onClick={() => setViewing(null)} className="text-gray-400 hover:text-gray-600"><X size={20} /></button>
             </div>
             <div className="p-6 space-y-4">
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <p className="text-xs text-gray-400 uppercase tracking-wider mb-1">Name</p>
                   <p className="text-sm font-medium">{viewing.name}</p>
@@ -188,15 +188,15 @@ export default function AdminEnquiriesPage() {
                   <p className="text-xs text-gray-400 uppercase tracking-wider mb-1">Phone</p>
                   <p className="text-sm font-medium">{viewing.phone}</p>
                 </div>
-                <div className="col-span-2">
+                <div className="col-span-1 sm:col-span-2">
                   <p className="text-xs text-gray-400 uppercase tracking-wider mb-1">Email</p>
                   <p className="text-sm font-medium">{viewing.email}</p>
                 </div>
-                <div className="col-span-2">
+                <div className="col-span-1 sm:col-span-2">
                   <p className="text-xs text-gray-400 uppercase tracking-wider mb-1">Interest</p>
                   <p className="text-sm font-medium">{viewing.interest}</p>
                 </div>
-                <div className="col-span-2">
+                <div className="col-span-1 sm:col-span-2">
                   <p className="text-xs text-gray-400 uppercase tracking-wider mb-1">Message</p>
                   <p className="text-sm text-gray-700 whitespace-pre-wrap">{viewing.message}</p>
                 </div>

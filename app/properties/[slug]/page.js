@@ -18,6 +18,15 @@ import {
 import { getPublicPropertyBySlug, getPublicProperties, submitEnquiry } from '@/services/publicService';
 import ScrollReveal from '@/components/ScrollReveal';
 
+const formatPrice = (p) => {
+  if (!p) return '—';
+  const str = String(p).trim();
+  if (str.includes('₹') || /^(Rs\.?|INR)/i.test(str)) {
+    return str;
+  }
+  return `₹${str}`;
+};
+
 /* ─── Mini Enquiry Form ─── */
 function EnquiryPanel({ propertyName }) {
   const [form, setForm] = useState({ name: '', phone: '', email: '', message: '' });
@@ -212,7 +221,7 @@ function RelatedCard({ property }) {
           </div>
           <div className="text-right">
             <p className="uppercase font-sans text-[9px] text-[#AAAAAA] tracking-wider">From</p>
-            <p className="font-serif text-[16px] font-bold text-charcoal-dark">{property.price || '—'}</p>
+            <p className="font-serif text-[16px] font-bold text-charcoal-dark">{formatPrice(property.price)}</p>
           </div>
         </div>
       </div>
@@ -376,7 +385,7 @@ export default function PropertyDetailPage() {
                   <StatPill label="Type" value={property.type} />
                   <StatPill label="Status" value={property.status} />
                   <StatPill label="Configuration" value={property.config} />
-                  <StatPill label="Starting Price" value={property.price} />
+                  <StatPill label="Starting Price" value={formatPrice(property.price)} />
                 </div>
               </ScrollReveal>
 
@@ -477,7 +486,7 @@ export default function PropertyDetailPage() {
                   <ScrollReveal delay={100}>
                     <div className="bg-charcoal-dark rounded-[2px] p-6 border border-gold/20">
                       <p className="uppercase font-sans text-[10px] font-bold text-gold/70 tracking-[0.2em] mb-1">Starting From</p>
-                      <p className="font-serif text-3xl font-bold text-white mb-1">{property.price}</p>
+                      <p className="font-serif text-3xl font-bold text-white mb-1">{formatPrice(property.price)}</p>
                       <p className="font-sans text-[12px] text-white/40">*Prices are indicative. Contact us for actual pricing.</p>
                     </div>
                   </ScrollReveal>
